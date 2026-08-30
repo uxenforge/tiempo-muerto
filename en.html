@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dead Time — How many years of your life have you burned staring at your phone?</title>
+<meta name="description" content="Tell us how many hours a day you spend on your phone and we'll tell you how many years of your life you've burned. Two sliders. Five seconds. A number you won't like.">
+<meta name="theme-color" content="#E9EFFF">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://tiempomuerto.app/en">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tiempomuerto.app/en">
+<meta property="og:title" content="How many years of your life have you burned staring at your phone?">
+<meta property="og:description" content="Two sliders. Five seconds. A number you won't like.">
+<meta property="og:image" content="https://tiempomuerto.app/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Dead Time">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How many years of your life have you burned staring at your phone?">
+<meta name="twitter:description" content="Two sliders. Five seconds. A number you won't like.">
+<meta name="twitter:image" content="https://tiempomuerto.app/og-en.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080D1C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23FF1E3C'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080D1C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23FF1E3C'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+:root{
+  --glow:#E9EFFF;
+  --glow-hot:#FFFFFF;
+  --ink:#080D1C;
+  --burn:#FF1E3C;
+  --burn-soft:#FFB4C0;
+  --dim:#C0CCE8;
+  --mid:#56658A;
+  --edge:rgba(8,13,28,.12);
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--glow);
+  background-image:radial-gradient(120% 70% at 50% -10%, var(--glow-hot) 0%, var(--glow) 55%, #DDE5FA 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:520px;margin:0 auto;padding:26px 20px 64px}
+.hidden{display:none !important}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mid);display:flex;align-items:center;gap:8px;
+}
+.eyebrow::before{content:"";width:9px;height:9px;background:var(--burn);border-radius:2px;flex:none}
+.display{font-family:var(--display);font-weight:400;line-height:.88;letter-spacing:-.015em;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.masthead{margin-bottom:30px}
+.h1{font-size:clamp(38px,11.5vw,58px);margin:16px 0 14px}
+.h1 em{font-style:normal;color:var(--burn)}
+.sub{font-size:16px;color:var(--mid);max-width:24em}
+.sub b{color:var(--ink);font-weight:600}
+
+.challenge{
+  border:2px solid var(--ink);background:var(--ink);color:var(--glow);
+  padding:14px 16px;margin-bottom:22px;border-radius:3px;
+}
+.challenge .k{font-family:var(--display);font-size:30px;color:var(--burn);display:block;line-height:1}
+.challenge .t{font-size:13px;color:#9FB0D6;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+
+/* ---------- controls ---------- */
+.panel{border-top:2px solid var(--ink);padding-top:18px;margin-top:8px}
+.field{margin-bottom:26px}
+.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.field-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.readout{font-family:var(--display);font-size:44px;line-height:.9;letter-spacing:-.01em}
+.readout .u{font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--mid);margin-left:5px}
+.hint{font-size:13px;color:var(--mid);margin-top:8px}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;background:transparent;
+  height:38px;display:block;cursor:grab;
+}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--dim);border-radius:99px}
+input[type=range]::-moz-range-track{height:6px;background:var(--dim);border-radius:99px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;
+  background:var(--ink);border:4px solid var(--glow);box-shadow:0 0 0 2px var(--ink);
+  transition:transform .12s ease;
+}
+input[type=range]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;background:var(--ink);
+  border:4px solid var(--glow);box-shadow:0 0 0 2px var(--ink);
+}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]:focus-visible::-webkit-slider-thumb{background:var(--burn)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-runnable-track{outline:3px solid var(--burn);outline-offset:6px}
+
+.cta{
+  display:block;width:100%;border:none;border-radius:3px;
+  background:var(--ink);color:var(--glow);
+  font-family:var(--display);font-size:27px;letter-spacing:.02em;text-transform:uppercase;
+  padding:20px 16px;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .1s ease, background .2s ease;
+}
+.cta:hover{background:var(--burn)}
+.cta:active{transform:scale(.985)}
+.cta:focus-visible{outline:3px solid var(--burn);outline-offset:3px}
+.legal{font-size:12px;color:var(--mid);text-align:center;margin-top:14px;line-height:1.5}
+
+/* ---------- dim overlay (signature transition) ---------- */
+#dim{
+  position:fixed;inset:0;background:#03060F;opacity:0;pointer-events:none;z-index:99;
+  transition:opacity .42s ease;
+}
+#dim.on{opacity:1}
+
+/* ---------- result ---------- */
+#result{animation:rise .5s cubic-bezier(.16,.84,.44,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.card{
+  border:2px solid var(--ink);border-radius:4px;background:var(--glow-hot);
+  padding:24px 20px 20px;position:relative;
+  box-shadow:6px 6px 0 var(--ink);
+}
+.verdict-tag{
+  display:inline-block;background:var(--burn);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  padding:5px 9px;border-radius:2px;margin-bottom:14px;
+}
+.big{
+  font-family:var(--display);font-size:clamp(76px,25vw,124px);line-height:.8;
+  color:var(--burn);letter-spacing:-.03em;
+}
+.big-unit{font-family:var(--display);font-size:clamp(30px,9vw,44px);line-height:1;margin-top:4px}
+.big-sub{font-size:15px;color:var(--mid);margin-top:12px;line-height:1.4}
+.big-sub b{color:var(--ink);font-weight:600}
+.verdict{
+  font-family:var(--display);font-size:clamp(26px,8vw,38px);line-height:.94;
+  margin-top:20px;padding-top:18px;border-top:2px solid var(--ink);
+}
+.verdict-note{font-size:14px;color:var(--mid);margin-top:8px}
+.stamp{
+  margin-top:18px;padding-top:12px;border-top:1px solid var(--edge);
+  font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;
+}
+.stamp span{white-space:nowrap}
+
+/* ---------- life grid ---------- */
+.block{margin-top:34px}
+.block-title{font-family:var(--display);font-size:23px;margin-bottom:4px}
+.block-note{font-size:14px;color:var(--mid);margin-bottom:14px}
+.grid{
+  display:grid;grid-template-columns:repeat(24,1fr);gap:2.5px;
+  padding:14px;border:2px solid var(--ink);border-radius:4px;background:var(--glow-hot);
+}
+.grid i{display:block;aspect-ratio:1;border-radius:1.5px;background:var(--dim)}
+.grid i.lived{background:var(--ink)}
+.grid i.burnt{background:var(--burn)}
+.grid i.future-burn{background:var(--burn-soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mid)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend b{width:10px;height:10px;border-radius:2px;display:block;flex:none}
+
+/* ---------- equivalences ---------- */
+.rows{border-top:2px solid var(--ink)}
+.row{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 2px;border-bottom:1px solid var(--edge);
+}
+.row .n{font-family:var(--display);font-size:33px;color:var(--burn);line-height:.9;min-width:2.4em;text-align:right}
+.row .l{font-size:15px;line-height:1.3}
+.row .l small{display:block;color:var(--mid);font-size:12.5px;margin-top:2px}
+
+/* ---------- future ---------- */
+.future{
+  border:2px solid var(--burn);border-radius:4px;padding:18px;margin-top:34px;
+  background:rgba(255,30,60,.05);
+}
+.future .n{font-family:var(--display);font-size:52px;color:var(--burn);line-height:.9}
+.future p{font-size:15px;color:var(--ink);margin-top:8px}
+.future p b{color:var(--burn)}
+
+/* ---------- share ---------- */
+.share{margin-top:36px;border-top:2px solid var(--ink);padding-top:22px}
+.share h2{font-family:var(--display);font-size:29px;line-height:.94;margin-bottom:6px}
+.share p{font-size:14.5px;color:var(--mid);margin-bottom:16px}
+.btn{
+  display:block;width:100%;padding:17px;border-radius:3px;cursor:pointer;
+  font-family:var(--display);font-size:21px;text-transform:uppercase;letter-spacing:.02em;
+  border:2px solid var(--ink);background:var(--ink);color:var(--glow);
+  margin-bottom:10px;transition:background .18s ease,color .18s ease,transform .1s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn:hover{background:var(--burn);border-color:var(--burn)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--glow);border-color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--burn);outline-offset:3px}
+.again{
+  display:block;width:100%;background:none;border:none;cursor:pointer;
+  font-family:var(--body);font-size:14px;font-weight:600;color:var(--mid);
+  text-decoration:underline;text-underline-offset:3px;padding:14px;margin-top:4px;
+}
+.again:hover{color:var(--burn)}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--edge);font-size:12.5px;color:var(--mid);line-height:1.6}
+footer b{color:var(--ink)}
+
+@media (min-width:560px){
+  .wrap{padding-top:44px}
+  .grid{gap:3.5px;padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div id="dim" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <!-- ============ STEP 1 ============ -->
+  <section id="intro">
+    <header class="masthead">
+      <p class="eyebrow">Dead Time</p>
+      <h1 class="h1 display">How much of your life<br>have you burned<br><em>staring at your phone?</em></h1>
+      <p class="sub">Your phone already knows. <b>Settings → Screen Time.</b> Check it, come back, and we'll tell you what it actually means.</p>
+    </header>
+
+    <div id="challengeBox" class="challenge hidden">
+      <span class="t">You've been challenged. Their score:</span>
+      <span class="k" id="challengeVal">—</span>
+      <span class="t" id="challengeTag">years burned</span>
+    </div>
+
+    <div class="panel">
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="age">Your age</label>
+          <span class="readout"><span id="ageOut">30</span><span class="u">yrs</span></span>
+        </div>
+        <input type="range" id="age" min="14" max="90" step="1" value="30"
+               aria-label="Your age in years">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-label" for="hrs">Screen hours per day</label>
+          <span class="readout"><span id="hrsOut">4</span><span class="u">h/day</span></span>
+        </div>
+        <input type="range" id="hrs" min="0.5" max="15" step="0.5" value="4"
+               aria-label="Screen hours per day">
+        <p class="hint" id="hint">The global average is around 5 h. Be honest, nobody's watching.</p>
+      </div>
+
+      <button class="cta" id="go">Show me the damage</button>
+      <p class="legal">No sign-up. No cookies. Nothing leaves your device.<br>The whole calculation runs right here.</p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 ============ -->
+  <section id="result" class="hidden" aria-live="polite">
+
+    <div class="card">
+      <span class="verdict-tag">Verdict</span>
+      <div class="big" id="years">0</div>
+      <div class="big-unit display">years of your life</div>
+      <p class="big-sub" id="breakdown"></p>
+      <h2 class="verdict display" id="verdict"></h2>
+      <p class="verdict-note" id="verdictNote"></p>
+      <div class="stamp">
+        <span>deadtime.app</span>
+        <span id="stampCfg"></span>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">Your life, month by month</h3>
+      <p class="block-note">960 squares. One for every month of an 80-year life. Red is what your screen has already taken — and what it's going to take.</p>
+      <div class="grid" id="grid" role="img" aria-label="Grid of 960 months of an 80-year life, with screen-burned months marked in red"></div>
+      <div class="legend">
+        <span><b style="background:var(--burn)"></b> Already burned</span>
+        <span><b style="background:var(--ink)"></b> Lived</span>
+        <span><b style="background:var(--dim)"></b> Left to live</span>
+        <span><b style="background:var(--burn-soft)"></b> You'll lose this too</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">With that time you could have</h3>
+      <p class="block-note">Real things, with their real hour counts. We didn't make these up.</p>
+      <div class="rows" id="rows"></div>
+    </div>
+
+    <div class="future">
+      <div class="n" id="futureN">0</div>
+      <p id="futureTxt"></p>
+    </div>
+
+    <div class="share">
+      <h2 class="display">Now the fun part</h2>
+      <p>Send it to whoever claims they "barely use their phone".</p>
+      <button class="btn" id="shareBtn">Challenge a friend</button>
+      <button class="btn ghost" id="copyBtn">Copy my result</button>
+      <button class="again" id="again">Calculate again</button>
+    </div>
+
+    <footer>
+      <b>How it's calculated:</b> we assume you started on screens at age 12, and use an 80-year life expectancy.
+      Hours are converted to full years (24 h), not working days.
+      If the number stings, that was the point.
+    </footer>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var SITE = "https://tiempomuerto.app/en";
+  var START_AGE = 12;      // edad a la que se asume la primera pantalla
+  var LIFE = 80;           // esperanza de vida usada en la rejilla
+  var AWAKE = 16;          // horas despierto al día
+
+  var $ = function(id){ return document.getElementById(id); };
+  var age = $("age"), hrs = $("hrs");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var HINTS = [
+    [1.5, "Either you're a monk or you're lying."],
+    [3,   "Below average. Suspicious."],
+    [5,   "The global average is around 5 h. Be honest, nobody's watching."],
+    [7,   "That's a second full-time job — for your thumb."],
+    [10,  "This isn't usage, it's residency."],
+    [99,  "At this point the phone is you and you are the accessory."]
+  ];
+
+  var VERDICTS = [
+    [1.5,  "Analogue hermit",         "People like you are the ones who end up having hobbies."],
+    [2.5,  "Functional user",         "Weird. Congrats, I guess."],
+    [3.5,  "Addict in denial",        "The one who says \"I barely use my phone\" while looking at their phone."],
+    [5,    "Pocket zombie",           "You walk, eat and wait for the bus at a 30-degree head tilt."],
+    [7,    "Device symbiosis",        "You don't check it anymore. You live in it."],
+    [9,    "The phone uses you",      "Your thumb has more mileage than your legs."],
+    [12,   "Terminal scroll state",   "Technically alive. Emotionally on For You."],
+    [99,   "You're not a person, you're a tab", "This isn't a verdict. It's a medical report."]
+  ];
+
+  // Equivalencias: [horas por unidad, título, nota]
+  var THINGS = [
+    [8,   "books",                          "at 8 h per book, being generous"],
+    [600, "languages to B2 level",          "600 h is the Council of Europe estimate"],
+    [140, "times the Lord of the Rings",    "all three extended editions, back to back"],
+    [10,  "times the Tour de France",       "roughly 100 h cycling per edition"]
+  ];
+
+  function fmt(n, dec){
+    return n.toLocaleString("en-US", {minimumFractionDigits:dec||0, maximumFractionDigits:dec||0});
+  }
+  function pick(table, v){
+    for (var i=0;i<table.length;i++){ if (v <= table[i][0]) return table[i]; }
+    return table[table.length-1];
+  }
+  function compute(a, h){
+    var yearsHabit = Math.max(0, a - START_AGE);
+    var burnedYears = yearsHabit * (h/24);
+    var burnedHours = yearsHabit * 365.25 * h;
+    var remaining   = Math.max(0, LIFE - a);
+    var futureYears = remaining * (h/24);
+    return {
+      age:a, h:h,
+      burnedYears:burnedYears,
+      burnedHours:burnedHours,
+      burnedDays:burnedHours/24,
+      awakePct:(h/AWAKE)*100,
+      futureYears:futureYears,
+      totalYears:burnedYears+futureYears,
+      remaining:remaining
+    };
+  }
+
+  // ---------- controles ----------
+  function syncHint(){
+    $("hint").textContent = pick(HINTS, parseFloat(hrs.value))[1];
+  }
+  function syncOuts(){
+    $("ageOut").textContent = age.value;
+    $("hrsOut").textContent = parseFloat(hrs.value).toLocaleString("en-US");
+    syncHint();
+  }
+  age.addEventListener("input", syncOuts);
+  hrs.addEventListener("input", syncOuts);
+  syncOuts();
+
+  // ---------- reto entrante ----------
+  var params = new URLSearchParams(location.search);
+  if (params.has("y")){
+    var rival = parseFloat(params.get("y"));
+    if (isFinite(rival) && rival >= 0 && rival < 80){
+      $("challengeVal").textContent = fmt(rival,1) + " years";
+      $("challengeTag").textContent = "years burned on their phone. What about you?";
+      $("challengeBox").classList.remove("hidden");
+    }
+  }
+
+  // ---------- render ----------
+  function countUp(el, target, dec){
+    if (reduce){ el.textContent = fmt(target, dec); return; }
+    var dur = 1300, t0 = performance.now();
+    function step(now){
+      var p = Math.min(1, (now-t0)/dur);
+      var e = 1 - Math.pow(2, -9*p);            // easeOutExpo
+      el.textContent = fmt(target*e, dec);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = fmt(target, dec);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function drawGrid(d){
+    var total = LIFE*12;
+    // La rejilla representa 80 años. Si alguien los supera, recortamos para que
+    // el total de casillas siga siendo exactamente 960 y nada se desborde.
+    var burnt = Math.min(total, Math.round(d.burnedYears*12));
+    var lived = Math.min(total - burnt, Math.round(Math.min(d.age, LIFE)*12) - burnt);
+    if (lived < 0) lived = 0;
+    var fut   = Math.min(total - burnt - lived, Math.round(d.futureYears*12));
+    if (fut < 0) fut = 0;
+    var free  = total - burnt - lived - fut;
+
+    var out = [];
+    var i;
+    for (i=0;i<burnt;i++) out.push('<i class="burnt"></i>');
+    for (i=0;i<lived;i++) out.push('<i class="lived"></i>');
+    for (i=0;i<free;i++)  out.push('<i></i>');
+    for (i=0;i<fut;i++)   out.push('<i class="future-burn"></i>');
+    $("grid").innerHTML = out.join("");
+  }
+
+  function drawRows(d){
+    var html = THINGS.map(function(t){
+      var n = Math.floor(d.burnedHours / t[0]);
+      return '<div class="row"><span class="n">' + fmt(n) +
+             '</span><span class="l">' + t[1] + '<small>' + t[2] + '</small></span></div>';
+    }).join("");
+    $("rows").innerHTML = html;
+  }
+
+  var current = null;
+
+  function render(d){
+    current = d;
+    var v = pick(VERDICTS, d.h);
+
+    $("breakdown").innerHTML =
+      "That's <b>" + fmt(d.burnedDays) + " full days</b>, or <b>" +
+      fmt(d.burnedHours) + " hours</b>. Every day you hand over <b>" +
+      fmt(d.awakePct) + "%</b> of your waking time.";
+    $("verdict").textContent = v[1];
+    $("verdictNote").textContent = v[2];
+    $("stampCfg").textContent = fmt(d.h,1) + " h/day · " + d.age + " years";
+
+    drawGrid(d);
+    drawRows(d);
+
+    $("futureN").textContent = fmt(d.futureYears,1) + " years";
+    $("futureTxt").innerHTML =
+      "That's what you have left to burn if you keep going until 80. Add it all up: <b>" +
+      fmt(d.totalYears,1) + " years</b> of conscious life handed to a six-inch screen.";
+
+    countUp($("years"), d.burnedYears, 1);
+  }
+
+  function reveal(){
+    var d = compute(parseInt(age.value,10), parseFloat(hrs.value));
+    var dim = $("dim");
+
+    function swap(){
+      $("intro").classList.add("hidden");
+      $("result").classList.remove("hidden");
+      window.scrollTo(0,0);
+      render(d);
+    }
+
+    if (reduce){ swap(); return; }
+    dim.classList.add("on");
+    setTimeout(function(){
+      swap();
+      dim.classList.remove("on");
+    }, 430);
+  }
+
+  $("go").addEventListener("click", reveal);
+
+  $("again").addEventListener("click", function(){
+    $("result").classList.add("hidden");
+    $("intro").classList.remove("hidden");
+    window.scrollTo(0,0);
+  });
+
+  // ---------- compartir ----------
+  function shareText(){
+    var d = current, v = pick(VERDICTS, d.h);
+    return "I\'ve burned " + fmt(d.burnedYears,1) + " years of my life staring at my phone.\n" +
+           "Verdict: " + v[1].toUpperCase() + ".\nHow much have you wasted?";
+  }
+  function shareUrl(){
+    return SITE + "/?y=" + current.burnedYears.toFixed(1);
+  }
+  function flash(btn, txt){
+    var old = btn.textContent;
+    btn.textContent = txt;
+    setTimeout(function(){ btn.textContent = old; }, 1800);
+  }
+
+  $("shareBtn").addEventListener("click", function(){
+    var btn = this;
+    var payload = {title:"Tiempo Muerto", text:shareText(), url:shareUrl()};
+    if (navigator.share){
+      navigator.share(payload).catch(function(){});
+    } else {
+      copy(shareText() + "\n" + shareUrl(), btn, "Copied — paste it anywhere");
+    }
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    copy(shareText() + "\n" + shareUrl(), this, "Copied");
+  });
+
+  function copy(text, btn, ok){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash(btn, ok); })
+        .catch(function(){ legacyCopy(text, btn, ok); });
+    } else {
+      legacyCopy(text, btn, ok);
+    }
+  }
+  function legacyCopy(text, btn, ok){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); flash(btn, ok); }
+    catch(e){ flash(btn, "Copy manually: " + shareUrl()); }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>

@@ -87,7 +87,33 @@ function generateShareImage(format) {
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, w, h);
 
-  var areaW = w - 2 * padSide;
+  var GRID_COLS = 24, GRID_ROWS = 40;
+  var cells = $("grid").children;
+  var cellSize, gap, gridW, gridH, gridX, gridY, availableH;
+
+  // Línea separadora y borde inferior del eyebrow (posiciones fijas)
+  var separatorY = isIG ? (h - padTop - 56 - 24) : (h - padTop - 48 - 20);
+  var eyebrowBottom = padTop + (isIG ? 80 : 72);
+
+  // Ancho máximo del texto de la izquierda (número, label, veredicto)
+  var textMaxW;
+
+  if (!isIG) {
+    // Twitter: rejilla completa a plena altura, anclada al borde derecho.
+    availableH = separatorY - 24 - (eyebrowBottom + 24);
+    for (cellSize = 40; cellSize >= 2; cellSize--) {
+      gap = Math.max(2, Math.floor(cellSize * 0.25));
+      if ((cellSize + gap) * GRID_ROWS - gap <= availableH) break;
+    }
+    gridW = (cellSize + gap) * GRID_COLS - gap;
+    gridH = (cellSize + gap) * GRID_ROWS - gap;
+    gridX = w - padSide - gridW;
+    gridY = eyebrowBottom + 24 + Math.floor((availableH - gridH) / 2);
+    textMaxW = gridX - padSide - 40;
+  } else {
+    textMaxW = w - 2 * padSide;
+  }
+
   var y = padTop;
 
   // 1. Eyebrow
@@ -108,7 +134,7 @@ function generateShareImage(format) {
   var numStr = fmt(d.burnedYears, 1);
   if (STR.numComma) numStr = numStr.replace(".", ",");
   var m = ctx.measureText(numStr);
-  while (m.width > areaW && fontSize > 50) {
+  while (m.width > textMaxW && fontSize > 50) {
     fontSize -= 10;
     ctx.font = "bold " + fontSize + "px Impact";
     m = ctx.measureText(numStr);
@@ -127,12 +153,12 @@ function generateShareImage(format) {
   ctx.fillStyle = DIM;
   var verdict = v[1].toUpperCase();
   var vLines;
-  if (ctx.measureText(verdict).width > areaW) {
+  if (ctx.measureText(verdict).width > textMaxW) {
     var words = verdict.split(" ");
     var line = "";
     vLines = [];
     for (var wi = 0; wi < words.length; wi++) {
-      if (line && ctx.measureText(line + " " + words[wi]).width > areaW) {
+      if (line && ctx.measureText(line + " " + words[wi]).width > textMaxW) {
         vLines.push(line);
         line = words[wi];
       } else {
@@ -150,27 +176,20 @@ function generateShareImage(format) {
   y += isIG ? 60 : 24;
   var verdictBottom = y;
 
-  // Línea separadora (posición fija cerca del pie)
-  var separatorY = isIG ? (h - padTop - 56 - 24) : (h - padTop - 48 - 20);
-
   // 5. Rejilla de vida completa: 24 columnas x 40 filas = 960 casillas
-  var GRID_COLS = 24, GRID_ROWS = 40;
-  var cells = $("grid").children;
-  var availableW = w - padSide * 2;
-  var slotTop = verdictBottom + 16;
-  var slotBottom = separatorY - (isIG ? 96 : 16);
-  var availableH = slotBottom - slotTop;
-
-  var cellSize, gap, gridW, gridH;
-  for (cellSize = 40; cellSize >= 4; cellSize--) {
-    gap = Math.max(2, Math.floor(cellSize * 0.3));
-    gridW = (cellSize + gap) * GRID_COLS - gap;
-    gridH = (cellSize + gap) * GRID_ROWS - gap;
-    if (gridW <= availableW && gridH <= availableH) break;
+  if (isIG) {
+    var availableW = w - padSide * 2;
+    var slotTop = verdictBottom + 16;
+    availableH = (separatorY - 96) - slotTop;
+    for (cellSize = 40; cellSize >= 4; cellSize--) {
+      gap = Math.max(2, Math.floor(cellSize * 0.3));
+      gridW = (cellSize + gap) * GRID_COLS - gap;
+      gridH = (cellSize + gap) * GRID_ROWS - gap;
+      if (gridW <= availableW && gridH <= availableH) break;
+    }
+    gridX = (w - gridW) / 2;
+    gridY = slotTop;
   }
-
-  var gridX = (w - gridW) / 2;
-  var gridY = isIG ? slotTop : slotTop + Math.floor((availableH - gridH) / 2);
 
   var radius = Math.max(1, cellSize * 0.15);
   for (var i = 0; i < 960; i++) {

@@ -1,0 +1,32 @@
+# Tiempo Muerto / Dead Time
+
+> A single-page tool that calculates how many years of your life you have spent
+> staring at your phone. No sign-up, no backend, no data collection.
+> Everything runs client-side.
+
+## What it does
+
+- User inputs their age (slider, 14–90) and daily screen hours (slider, 0.5–15)
+- Calculates total years burned since age 12 (assumed start of smartphone use)
+- Shows a life grid: 960 squares representing every month of an 80-year life,
+  colour-coded by burned / lived / future loss
+- Provides four real-world equivalences (books, languages, etc.)
+- Generates a shareable challenge URL encoding the user's result
+- Provides downloadable PNGs (1080×1080 for Twitter, 1080×1920 for Instagram)
+
+## URLs
+
+- Spanish version: https://tiempomuerto.site
+- English version:  https://tiempomuerto.site/en
+
+## Key facts this tool surfaces
+
+- Average Spanish screen time: ~5 h/day
+- At 5 h/day from age 12, by age 30 you have burned ≈ 3.5 years of conscious life
+- Formula: years_burned = (age − 12) × (daily_hours / 24)
+- Life grid uses 960 cells = 80 years × 12 months
+
+## Source
+
+Built by an independent developer. Calculation methodology explained inline.
+No external data sources. No cookies. No tracking.

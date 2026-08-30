@@ -7,13 +7,13 @@
 <meta name="description" content="Dinos cuántas horas al día miras el móvil y te decimos cuántos años de tu vida has quemado. Dos deslizadores. Cinco segundos. Un número que no te va a gustar.">
 <meta name="theme-color" content="#E9EFFF">
 <meta name="color-scheme" content="light">
-<link rel="canonical" href="https://tiempomuerto.app/">
+<link rel="canonical" href="https://tiempomuerto.site/">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tiempomuerto.app/">
+<meta property="og:url" content="https://tiempomuerto.site/">
 <meta property="og:title" content="¿Cuántos años de tu vida te has fundido mirando el móvil?">
 <meta property="og:description" content="Dos deslizadores. Cinco segundos. Un número que no te va a gustar.">
-<meta property="og:image" content="https://tiempomuerto.app/og.png">
+<meta property="og:image" content="https://tiempomuerto.site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
@@ -21,10 +21,69 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="¿Cuántos años de tu vida te has fundido mirando el móvil?">
 <meta name="twitter:description" content="Dos deslizadores. Cinco segundos. Un número que no te va a gustar.">
-<meta name="twitter:image" content="https://tiempomuerto.app/og.png">
+<meta name="twitter:image" content="https://tiempomuerto.site/og.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080D1C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23FF1E3C'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080D1C'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%23FF1E3C'/%3E%3C/svg%3E">
+
+<link rel="alternate" hreflang="es" href="https://tiempomuerto.site/">
+<link rel="alternate" hreflang="en" href="https://tiempomuerto.site/en">
+<link rel="alternate" hreflang="x-default" href="https://tiempomuerto.site/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tiempo Muerto",
+  "url": "https://tiempomuerto.site",
+  "description": "Calcula cuántos años de tu vida has fundido mirando el móvil. Introduce tu edad y horas de pantalla diarias y obtén el número exacto.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "inLanguage": "es"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tiempo pasamos mirando el móvil al día?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La media en España ronda las 5 horas diarias según los últimos estudios de uso de pantalla. Tiempo Muerto te permite calcular tu número exacto y convertirlo en años de vida."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántos años de vida perdemos con el móvil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con 5 horas de pantalla al día desde los 12 años, a los 30 ya habrás perdido aproximadamente 3,5 años de vida consciente. El cálculo varía según tu edad y horas de uso."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo puedo saber cuánto tiempo paso en el móvil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En iPhone: Ajustes → Tiempo de uso. En Android: Ajustes → Bienestar digital. El dato que ves es tu media diaria de la última semana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es malo pasar mucho tiempo mirando el móvil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Más de 4 horas diarias se asocia con menor atención sostenida y peor calidad de sueño según estudios de 2024. Tiempo Muerto convierte esas horas en años para que el impacto sea tangible."
+      }
+    }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,6 +281,21 @@ input[type=range]:focus-visible::-webkit-slider-runnable-track{outline:3px solid
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--edge);font-size:12.5px;color:var(--mid);line-height:1.6}
 footer b{color:var(--ink)}
 
+.shiftlink{
+  margin-top:28px;padding:14px 16px;
+  border:1px solid var(--edge);border-radius:3px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+  font-size:13.5px;
+}
+.shiftlink-label{color:var(--mid)}
+.shiftlink-cta{
+  color:var(--ink);font-weight:600;text-decoration:none;
+  border-bottom:2px solid var(--ink);padding-bottom:1px;
+  transition:color .15s,border-color .15s;
+  white-space:nowrap;
+}
+.shiftlink-cta:hover{color:var(--burn);border-color:var(--burn)}
+
 @media (min-width:560px){
   .wrap{padding-top:44px}
   .grid{gap:3.5px;padding:18px}
@@ -286,7 +360,7 @@ footer b{color:var(--ink)}
       <h2 class="verdict display" id="verdict"></h2>
       <p class="verdict-note" id="verdictNote"></p>
       <div class="stamp">
-        <span>tiempomuerto.app</span>
+        <span>tiempomuerto.site</span>
         <span id="stampCfg"></span>
       </div>
     </div>
@@ -317,9 +391,16 @@ footer b{color:var(--ink)}
     <div class="share">
       <h2 class="display">Ahora la parte divertida</h2>
       <p>Mándaselo a alguien que jure que "casi no usa el móvil".</p>
-      <button class="btn" id="shareBtn">Retar a un amigo</button>
+      <button class="btn" id="twitterBtn">Compartir en Twitter / X</button>
+      <button class="btn" id="instaBtn">Compartir en Instagram</button>
       <button class="btn ghost" id="copyBtn">Copiar mi resultado</button>
       <button class="again" id="again">Volver a calcular</button>
+    </div>
+
+    <div class="shiftlink">
+      <span class="shiftlink-label">¿Trabajas en audiovisual?</span>
+      <a href="https://shift-log.com" target="_blank" rel="noopener"
+         class="shiftlink-cta">Gestiona tus jornadas con Shift-Log →</a>
     </div>
 
     <footer>
@@ -334,7 +415,7 @@ footer b{color:var(--ink)}
 (function(){
   "use strict";
 
-  var SITE = "https://tiempomuerto.app";
+  var SITE = "https://tiempomuerto.site";
   var START_AGE = 12;      // edad a la que se asume la primera pantalla
   var LIFE = 80;           // esperanza de vida usada en la rejilla
   var AWAKE = 16;          // horas despierto al día
@@ -530,15 +611,265 @@ footer b{color:var(--ink)}
     setTimeout(function(){ btn.textContent = old; }, 1800);
   }
 
-  $("shareBtn").addEventListener("click", function(){
-    var btn = this;
-    var payload = {title:"Tiempo Muerto", text:shareText(), url:shareUrl()};
-    if (navigator.share){
-      navigator.share(payload).catch(function(){});
+  function generateShareImage(format){
+    var d = current;
+    var v = pick(VERDICTS, d.h);
+    var w, h, padding, lang = "es";
+    
+    if (format === "twitter"){
+      w = h = 1080;
+      padding = 72;
+    } else if (format === "instagram"){
+      w = 1080;
+      h = 1920;
+      padding = 96;
     } else {
-      copy(shareText() + "\n" + shareUrl(), btn, "Copiado, pégalo donde quieras");
+      return;
     }
-  });
+
+    var canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext("2d");
+
+    var BG = "#080D1C", BURN = "#FF1E3C", WHITE = "#FFFFFF", 
+        DIM = "#C0CCE8", MID = "#56658A", EDGE = "#1C2440";
+
+    // Fondo
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, w, h);
+
+    if (format === "twitter"){
+      var areaW = w - 2*padding;
+      var y = padding;
+
+      // 1. Eyebrow
+      ctx.fillStyle = BURN;
+      ctx.fillRect(padding, y + 3, 18, 18);
+      ctx.fillStyle = MID;
+      ctx.font = "bold 24px 'Courier New'";
+      ctx.textAlign = "left";
+      ctx.fillText("TIEMPOMUERTO.SITE", padding + 32, y + 16);
+      y += 72;
+
+      // 2. Número
+      var fontSize = 320;
+      ctx.font = "bold " + fontSize + "px Impact";
+      ctx.fillStyle = BURN;
+      ctx.textAlign = "left";
+      var numStr = fmt(d.burnedYears, 1).replace(".", ",");
+      var m = ctx.measureText(numStr);
+      while (m.width > areaW && fontSize > 50){
+        fontSize -= 10;
+        ctx.font = "bold " + fontSize + "px Impact";
+        m = ctx.measureText(numStr);
+      }
+      ctx.fillText(numStr, padding, y + fontSize);
+      y += fontSize + 20;
+
+      // 3. Label años
+      ctx.font = "bold 48px Impact";
+      ctx.fillStyle = WHITE;
+      ctx.fillText("AÑOS DE MI VIDA", padding, y + 48);
+      y += 72;
+
+      // 4. Veredicto
+      ctx.font = "bold 36px Impact";
+      ctx.fillStyle = DIM;
+      var verdict = v[1].toUpperCase();
+      var vLines = [];
+      if (ctx.measureText(verdict).width > areaW){
+        var words = verdict.split(" ");
+        var line = "";
+        for (var i=0;i<words.length;i++){
+          if (ctx.measureText(line + " " + words[i]).width > areaW){
+            vLines.push(line);
+            line = words[i];
+          } else {
+            line += (line ? " " : "") + words[i];
+          }
+        }
+        if (line) vLines.push(line);
+      } else {
+        vLines = [verdict];
+      }
+      for (var i=0;i<vLines.length;i++){
+        ctx.fillText(vLines[i], padding, y + 36);
+        y += 50;
+      }
+      y += 24;
+
+      // 5. Rejilla (200x200, esquina inferior derecha)
+      var gridElements = $("grid").children;
+      var gridSize = 200, dotSize = 7, dotGap = 3;
+      var dotsPerSide = 10;
+      var gridX = w - padding - gridSize;
+      var gridY = h - padding - gridSize;
+      
+      for (var row=0;row<dotsPerSide;row++){
+        for (var col=0;col<dotsPerSide;col++){
+          var idx = row * dotsPerSide + col;
+          if (idx >= gridElements.length) break;
+          var el = gridElements[idx];
+          var dotX = gridX + col * (dotSize + dotGap);
+          var dotY = gridY + row * (dotSize + dotGap);
+          
+          ctx.fillStyle = EDGE;
+          if (el.classList.contains("burnt")) ctx.fillStyle = BURN;
+          else if (el.classList.contains("lived")) ctx.fillStyle = EDGE;
+          else if (el.classList.contains("future-burn")) ctx.fillStyle = "#FF8090";
+          
+          ctx.fillRect(dotX, dotY, dotSize, dotSize);
+        }
+      }
+
+      // 6. Línea separadora
+      var sepY = h - padding - 48 - 20;
+      ctx.strokeStyle = EDGE;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padding, sepY);
+      ctx.lineTo(w - padding, sepY);
+      ctx.stroke();
+
+      // 7. Pie
+      ctx.font = "28px 'Courier New'";
+      ctx.fillStyle = MID;
+      ctx.textAlign = "left";
+      var stampTxt = $("stampCfg").textContent.trim();
+      ctx.fillText(stampTxt, padding, h - padding - 8);
+      ctx.textAlign = "right";
+      ctx.fillText("tiempomuerto.site", w - padding, h - padding - 8);
+
+    } else if (format === "instagram"){
+      var areaW = w - 2*96;
+      var y = 120;
+
+      // 1. Eyebrow
+      ctx.fillStyle = BURN;
+      ctx.fillRect(96, y + 4, 20, 20);
+      ctx.fillStyle = MID;
+      ctx.font = "bold 28px 'Courier New'";
+      ctx.textAlign = "left";
+      ctx.fillText("TIEMPOMUERTO.SITE", 96 + 36, y + 18);
+      y += 80;
+
+      // 2. Número
+      var fontSize = 520;
+      ctx.font = "bold " + fontSize + "px Impact";
+      ctx.fillStyle = BURN;
+      ctx.textAlign = "left";
+      var numStr = fmt(d.burnedYears, 1).replace(".", ",");
+      var m = ctx.measureText(numStr);
+      while (m.width > areaW && fontSize > 50){
+        fontSize -= 10;
+        ctx.font = "bold " + fontSize + "px Impact";
+        m = ctx.measureText(numStr);
+      }
+      ctx.fillText(numStr, 96, y + fontSize);
+      y += fontSize + 20;
+
+      // 3. Label años
+      ctx.font = "bold 56px Impact";
+      ctx.fillStyle = WHITE;
+      ctx.fillText("AÑOS DE MI VIDA", 96, y + 56);
+      y += 90;
+
+      // 4. Veredicto
+      ctx.font = "bold 42px Impact";
+      ctx.fillStyle = DIM;
+      var verdict = v[1].toUpperCase();
+      var vLines = [];
+      if (ctx.measureText(verdict).width > areaW){
+        var words = verdict.split(" ");
+        var line = "";
+        for (var i=0;i<words.length;i++){
+          if (ctx.measureText(line + " " + words[i]).width > areaW){
+            vLines.push(line);
+            line = words[i];
+          } else {
+            line += (line ? " " : "") + words[i];
+          }
+        }
+        if (line) vLines.push(line);
+      } else {
+        vLines = [verdict];
+      }
+      for (var i=0;i<vLines.length;i++){
+        ctx.fillText(vLines[i], 96, y + 42);
+        y += 56;
+      }
+      y += 60;
+
+      // 5. Rejilla (320x320, centrada)
+      var gridElements = $("grid").children;
+      var gridSize = 320, dotSize = 9, dotGap = 3;
+      var dotsPerSide = 10;
+      var gridX = (w - gridSize) / 2;
+      var gridY = y;
+      
+      for (var row=0;row<dotsPerSide;row++){
+        for (var col=0;col<dotsPerSide;col++){
+          var idx = row * dotsPerSide + col;
+          if (idx >= gridElements.length) break;
+          var el = gridElements[idx];
+          var dotX = gridX + col * (dotSize + dotGap);
+          var dotY = gridY + row * (dotSize + dotGap);
+          
+          ctx.fillStyle = EDGE;
+          if (el.classList.contains("burnt")) ctx.fillStyle = BURN;
+          else if (el.classList.contains("lived")) ctx.fillStyle = EDGE;
+          else if (el.classList.contains("future-burn")) ctx.fillStyle = "#FF8090";
+          
+          ctx.fillRect(dotX, dotY, dotSize, dotSize);
+        }
+      }
+      y += gridSize + 48;
+
+      // 6. Texto motivacional
+      ctx.font = "32px 'Courier New'";
+      ctx.fillStyle = MID;
+      ctx.textAlign = "center";
+      ctx.fillText("¿Cuánta vida te queda?", w / 2, y + 32);
+      y += 56;
+
+      // 7. Línea separadora
+      ctx.strokeStyle = EDGE;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(96, h - 120 - 56 - 24);
+      ctx.lineTo(w - 96, h - 120 - 56 - 24);
+      ctx.stroke();
+
+      // 8. Pie
+      ctx.font = "30px 'Courier New'";
+      ctx.fillStyle = MID;
+      ctx.textAlign = "left";
+      var stampTxt = $("stampCfg").textContent.trim();
+      ctx.fillText(stampTxt, 96, h - 120 - 8);
+      ctx.textAlign = "right";
+      ctx.fillText("tiempomuerto.site", w - 96, h - 120 - 8);
+    }
+
+    canvas.toBlob(function(blob){
+      var filename = format === "twitter" ? "tiempomuerto-twitter.png" : "tiempomuerto-instagram.png";
+      if (navigator.canShare && navigator.canShare({files:[new File([blob], filename, {type:"image/png"})]})){
+        navigator.share({files:[new File([blob], filename, {type:"image/png"})]}).catch(function(){});
+      } else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }, "image/png");
+  }
+
+  $("twitterBtn").addEventListener("click", function(){ generateShareImage("twitter"); });
+  $("instaBtn").addEventListener("click", function(){ generateShareImage("instagram"); });
 
   $("copyBtn").addEventListener("click", function(){
     copy(shareText() + "\n" + shareUrl(), this, "Copiado");

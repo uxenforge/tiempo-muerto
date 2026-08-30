@@ -11,6 +11,7 @@ var STR = LANG === "es" ? STRINGS_ES : STRINGS_EN;
 
 var age = $("age"), hrs = $("hrs");
 var current = null;
+var lastNoteIndex = {}; // clave: nombre del veredicto, valor: último índice de nota usado
 
 function syncHint() {
   $("hint").textContent = pick(HINTS, parseFloat(hrs.value))[1];
@@ -26,7 +27,11 @@ function render(d) {
   current = d;
   var v = pick(VERDICTS, d.h);
 
-  var noteIndex = Math.floor(Math.random() * 3);
+  var verdictKey = v[1]; // nombre del veredicto como clave
+  var last = lastNoteIndex[verdictKey];
+  var candidates = [0, 1, 2].filter(function (i) { return i !== last; });
+  var noteIndex = candidates[Math.floor(Math.random() * candidates.length)];
+  lastNoteIndex[verdictKey] = noteIndex;
   current.verdictNote = v[2][noteIndex];
 
   $("breakdown").innerHTML = STR.breakdown(d);

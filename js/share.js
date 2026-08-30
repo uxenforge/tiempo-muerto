@@ -32,16 +32,15 @@ function shareUrl() {
 
 function shareText() {
   var d = current;
-  var v = pick(VERDICTS, d.h);
   var lang = document.documentElement.lang;
   if (lang === "es") {
     return "He fundido " + fmt(d.burnedYears, 1) + " años de mi vida mirando el móvil.\n"
-      + "Veredicto: " + v[1].toUpperCase() + ".\n"
+      + "Veredicto: " + current.verdictTitle.toUpperCase() + ".\n"
       + current.verdictNote + "\n"
       + shareUrl();
   }
   return "I've burned " + fmt(d.burnedYears, 1) + " years of my life staring at my phone.\n"
-    + "Verdict: " + v[1].toUpperCase() + ".\n"
+    + "Verdict: " + current.verdictTitle.toUpperCase() + ".\n"
     + current.verdictNote + "\n"
     + shareUrl();
 }
@@ -69,7 +68,6 @@ function fallbackTwitter(blob, filename, text) {
 function generateShareImage(format) {
   var d = current;
   if (!d) return;
-  var v = pick(VERDICTS, d.h);
 
   var w, h, padSide, padTop, isIG = format === "instagram";
   if (format === "twitter") { w = 1080; h = 1080; padSide = 72; padTop = 72; }
@@ -151,7 +149,7 @@ function generateShareImage(format) {
   // 4. Veredicto (con salto de línea manual si no cabe)
   ctx.font = "bold " + (isIG ? 42 : 36) + "px Impact";
   ctx.fillStyle = DIM;
-  var verdict = v[1].toUpperCase();
+  var verdict = current.verdictTitle.toUpperCase();
   var vLines;
   if (ctx.measureText(verdict).width > textMaxW) {
     var words = verdict.split(" ");

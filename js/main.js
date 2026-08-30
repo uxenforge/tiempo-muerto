@@ -11,7 +11,7 @@ var STR = LANG === "es" ? STRINGS_ES : STRINGS_EN;
 
 var age = $("age"), hrs = $("hrs");
 var current = null;
-var lastNoteIndex = {}; // clave: nombre del veredicto, valor: último índice de nota usado
+var lastVerdictState = {}; // { verdictKey: { titleIdx, noteIdx } } — anti-repetición por veredicto
 
 function syncHint() {
   $("hint").textContent = pick(HINTS, parseFloat(hrs.value))[1];
@@ -27,15 +27,22 @@ function render(d) {
   current = d;
   var v = pick(VERDICTS, d.h);
 
-  var verdictKey = v[1]; // nombre del veredicto como clave
-  var last = lastNoteIndex[verdictKey];
-  var candidates = [0, 1, 2].filter(function (i) { return i !== last; });
-  var noteIndex = candidates[Math.floor(Math.random() * candidates.length)];
-  lastNoteIndex[verdictKey] = noteIndex;
-  current.verdictNote = v[2][noteIndex];
+  var verdictKey = v[0].toString(); // threshold como clave estable
+  var lastState = lastVerdictState[verdictKey] || {};
+
+  var titleCandidates = [0, 1, 2].filter(function (i) { return i !== lastState.titleIdx; });
+  var titleIdx = titleCandidates[Math.floor(Math.random() * titleCandidates.length)];
+
+  var noteCandidates = [0, 1, 2].filter(function (i) { return i !== lastState.noteIdx; });
+  var noteIdx = noteCandidates[Math.floor(Math.random() * noteCandidates.length)];
+
+  lastVerdictState[verdictKey] = { titleIdx: titleIdx, noteIdx: noteIdx };
+
+  current.verdictTitle = v[1][titleIdx];
+  current.verdictNote = v[2][noteIdx];
 
   $("breakdown").innerHTML = STR.breakdown(d);
-  $("verdict").textContent = v[1];
+  $("verdict").textContent = current.verdictTitle;
   $("verdictNote").textContent = current.verdictNote;
   $("stampCfg").textContent = STR.stampCfg(d);
 
